@@ -1,0 +1,9 @@
+{
+  "name": "ecommerce-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local learning project for MySQL and web development",
+  "scripts": {"start": "node server.js", "check": "node --check server.js && node --check validation.js && node --check ../frontend/app.js", "test": "node --test"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"dotenv": "^16.4.7", "express": "^4.21.2", "mysql2": "^3.12.0"}
+}

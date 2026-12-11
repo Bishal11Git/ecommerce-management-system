@@ -1,0 +1,6 @@
+const test=require('node:test');const assert=require('node:assert/strict');const v=require('./validation');
+test('product accepts valid price and zero stock',()=>assert.deepEqual(v.product({name:' Mouse ',category:'Tech',price:'12.99',stock:'0'}),['Mouse','Tech',12.99,0]));
+test('product rejects invalid values',()=>{for(const price of [-1,0,'abc',12.999])assert.throws(()=>v.product({name:'Mouse',category:'Tech',price,stock:2}));assert.throws(()=>v.product({name:'Mouse',category:'Tech',price:12,stock:-1}));});
+test('customer validates email',()=>{assert.throws(()=>v.customer({name:'A',email:'no',city:'Kolkata'}));assert.deepEqual(v.customer({name:'A',email:'a@example.com',city:'Kolkata'}),['A','a@example.com','Kolkata']);});
+test('order merges duplicates and sorts product IDs',()=>assert.deepEqual(v.order({customer_id:1,items:[{product_id:3,quantity:1},{product_id:1,quantity:2},{product_id:3,quantity:2}]}),{customer_id:1,status:'Pending',items:[[1,2],[3,3]]}));
+test('order rejects empty items and invalid status or quantity',()=>{assert.throws(()=>v.order({customer_id:1,items:[]}));assert.throws(()=>v.order({customer_id:1,status:'Other',items:[{product_id:1,quantity:1}]}));assert.throws(()=>v.order({customer_id:1,items:[{product_id:1,quantity:0}]}));});
